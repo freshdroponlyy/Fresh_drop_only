@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRESH DROPS - Stream & Support</title>
+<style>
+body{background:#000;color:#fff;font-family:sans-serif;text-align:center;margin:0;padding:20px}
+h1{color:#00ff88;font-size:44px;margin:10px 0}
+h2{font-size:22px;margin:5px}
+p{color:#ccc}
+button{background:#00ff88;color:#000;border:0;padding:16px;font-size:22px;font-weight:bold;border-radius:30px;width:100%;margin:12px 0;cursor:pointer}
+input{padding:14px;width:92%;border-radius:20px;border:0;font-size:18px;text-align:center;margin:8px 0}
+.card{background:#111;border-radius:20px;padding:16px;margin:16px 0}
+img{width:100%;border-radius:15px}
+#chat{background:#0a0a0a;border-radius:15px;padding:10px;text-align:left;min-height:100px}
+.msg{background:#222;padding:10px;border-radius:12px;margin:8px 0}
+.small{font-size:13px;color:#888}
+</style>
+</head>
+<body>
+
+<h1>FRESH DROPS</h1>
+<h2>STREAM & SUPPORT</h2>
+<h2>SHIRT DROP</h2>
+<p class="small">Real people. Real shirts. No fake.</p>
+
+<input id="name" placeholder="Enter your name">
+<button onclick="join()">JOIN GROUP</button>
+<p id="welcome"></p>
+
+<div class="card">
+<h2>👕 SHIRT DROP</h2>
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="Shirt Drop">
+<p>Fresh Shirt Drop - Replace this photo with your own shirt photo.</p>
+<button onclick="alert('You liked this shirt!')">❤️ Like</button>
+</div>
+
+<div class="card">
+<h2>🎙️ VOICE CHAT</h2>
+<p>Voice only. No video call.</p>
+<button onclick="window.open('https://meet.jit.si/freshdropsonly','_blank')">TAP TO TALK</button>
+</div>
+
+<div class="card">
+<h2>💬 TEXT MESSAGE</h2>
+<div id="chat"></div>
+<input id="msg" placeholder="Type message...">
+<button onclick="send()">Send</button>
+</div>
+
+<p class="small">FRESH DROPS ONLY - Community for shirt drops. No scam. No fake promises.</p>
+
+<script>
+function join(){
+  let n = document.getElementById('name').value.trim();
+  if(!n){ alert('Put your name first'); return; }
+  document.getElementById('welcome').innerHTML = 'Welcome ' + n + '! You don join FRESH DROPS';
+  localStorage.setItem('myname', n);
+}
+function send(){
+  let m = document.getElementById('msg').value.trim();
+  let n = localStorage.getItem('myname') || 'Member';
+  if(!m) return;
+  document.getElementById('chat').innerHTML += '<div class="msg"><b>' + n + ':</b> ' + m + '</div>';
+  document.getElementById('msg').value = '';
+}
+</script>
+
+</body>
+</html>
