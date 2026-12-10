@@ -7,36 +7,54 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:sans-serif;background:#fff;color:#000}
-.header{background:#075e54;color:#fff;padding:18px 15px 0}
-.header h1{font-size:24px}
-.header p{font-size:13px;opacity:.85;margin-top:3px}
-.tabs{display:flex;background:#075e54}
-.tabs div{flex:1;text-align:center;color:#fff;padding:14px 5px;font-weight:bold;font-size:14px;opacity:.7}
-.tabs .active{opacity:1;border-bottom:3px solid #25d366}
+.banner{width:100%;background:#FFD700;background-image:linear-gradient(135deg,#FFD700,#FFC107);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#000;text-align:center;padding:22px 15px 18px}
+.banner h1{font-size:32px;font-weight:900;letter-spacing:2px}
+.banner p{font-size:15px;margin-top:6px;font-weight:600}
+.bannerbtns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.bannerbtns button{padding:11px 22px;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer;border:2px solid #000}
+.btn-black{background:#000;color:#FFD700}
+.btn-white{background:#fff;color:#000}
+.btn-join{background:#000;color:#fff;font-size:17px;padding:13px 32px}
+.header{background:#FFD700;color:#000;padding:0 15px 0}
+.tabs{display:flex;background:#FFD700;border-top:1px solid #000}
+.tabs div{flex:1;text-align:center;color:#000;padding:14px 5px;font-weight:bold;font-size:14px;opacity:.6}
+.tabs .active{opacity:1;border-bottom:4px solid #000}
 .topwhite{background:#fff;padding:18px;text-align:center}
-.topwhite h2{color:#075e54;font-size:20px}
-.joinbtn{background:#25d366;color:#fff;border:0;padding:15px 30px;font-size:18px;font-weight:bold;border-radius:30px;margin-top:12px}
+.topwhite h2{color:#000;font-size:20px}
+.joinbtn{background:#FFD700;color:#000;border:2px solid #000;padding:15px 30px;font-size:18px;font-weight:bold;border-radius:30px;margin-top:12px}
 .member{display:flex;align-items:center;background:#fff;padding:12px;border-bottom:1px solid #eee}
-.avatar{width:50px;height:50px;border-radius:50%;background:#075e54;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.avatar{width:50px;height:50px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;border:2px solid #000}
 .info{flex:1;margin-left:12px}
 .info b{font-size:16px}
 .info p{color:#666;font-size:13px}
-.online{color:#25d366;font-size:12px;font-weight:bold}
-.groupcard{background:#f0f2f5;border-radius:15px;padding:16px;margin:12px}
-.groupcard h3{color:#075e54}
+.online{color:#00a000;font-size:12px;font-weight:bold}
+.groupcard{background:#FFF8DC;border:2px solid #FFD700;border-radius:15px;padding:16px;margin:12px}
+.groupcard h3{color:#000}
 .groupcard p{margin:8px 0;color:#333}
-iframe{width:100%;height:500px;border:0;background:#fff}
+iframe{width:100%;height:520px;border:0;background:#fff}
 .small{font-size:12px;color:#888;text-align:center;padding:12px}
-input{padding:13px;width:90%;border-radius:20px;border:1px solid #ddd;font-size:16px;text-align:center;margin-top:10px}
+input{padding:13px;width:90%;border-radius:20px;border:2px solid #FFD700;font-size:16px;text-align:center;margin-top:10px;outline:none}
 </style>
 </head>
 <body>
 
-<div class="header">
+<div class="banner">
 <h1>FRESH DROP ONLY</h1>
-<p>Real People Only - No Fake - No Bot</p>
+<p>Real People • Real Music • Real Support</p>
+<div class="bannerbtns">
+<button class="btn-white" onclick="tab('members',document.querySelectorAll('.tabs div')[0])">MEMBERSHIP</button>
+<button class="btn-white" onclick="tab('chat',document.querySelectorAll('.tabs div')[2])">CHAT</button>
+</div>
+<div class="bannerbtns">
+<button class="btn-join" onclick="quickJoin()">JOIN NOW → ENTER CHAT</button>
+</div>
+<input id="bannerName" placeholder="Enter your name to join" style="background:#fff">
+<p class="small" style="color:#000;margin-top:8px;">Press Join Once - You Will Enter Chat Directly</p>
+</div>
+
+<div class="header">
 <div class="tabs">
-<div class="active" onclick="tab('members',this)">MEMBERS</div>
+<div class="active" onclick="tab('members',this)">MEMBERSHIP</div>
 <div onclick="tab('group',this)">GROUP</div>
 <div onclick="tab('chat',this)">CHAT</div>
 </div>
@@ -44,37 +62,43 @@ input{padding:13px;width:90%;border-radius:20px;border:1px solid #ddd;font-size:
 
 <div id="members">
 <div class="topwhite">
-<h2>Members - <span id="count">0 Members Online</span></h2>
-<p id="jointext">Nobody dey here yet. Join if you want. Only real people go show.</p>
+<h2>Membership - <span id="count">0 Members Online</span></h2>
+<p id="jointext">Welcome to Fresh Drop Only. Enter your name to join the group.</p>
 <input id="myname" placeholder="Your name">
 <br><button class="joinbtn" onclick="joinGroup()">JOIN GROUP</button>
-<p class="small">Join only when you want. No fake list.</p>
 </div>
 <div id="memberlist"></div>
 </div>
 
 <div id="group" style="display:none">
-<div class="groupcard"><h3>FRESH DROP ONLY Group</h3><p><b>About:</b> Group to support upcoming artists. Music, Movie, Shirt Drop.</p><p><b>Rules:</b> 1. No scam. 2. No fake. 3. No bot. 4. Respect everybody. 5. Real people only.</p><p><b>How e work:</b> Join group, enter chat, you go see everybody wey dey inside, una go chat and have fun.</p><button class="joinbtn" onclick="joinGroup()">JOIN THIS GROUP</button></div>
+<div class="groupcard"><h3>FRESH DROP ONLY Group</h3><p><b>About:</b> A community to support upcoming artists. Music, Movies, and Shirt Drops.</p><p><b>Community Guidelines:</b> 1. Respect everyone. 2. Support each other. 3. Share good content. 4. Enjoy the community.</p><p><b>How It Works:</b> Join the group, enter the chat, and connect with everyone inside.</p><button class="joinbtn" onclick="joinGroup()">JOIN THIS GROUP</button></div>
 </div>
 
 <div id="chat" style="display:none">
-<div class="topwhite"><h2>Group Chat - Real Time</h2><p>Anyone wey join go see each other here. Have fun.</p></div>
+<div class="topwhite"><h2>Group Chat</h2><p>Everyone in the group can see each other and chat here.</p></div>
 <iframe src="https://hack.chat/?freshdroponly"></iframe>
-<p class="small">No Facebook. No Twitter. Just put your name, chat. Real people only.</p>
+<p class="small">Enter your name to start chatting.</p>
 </div>
 
-<p class="small">© FRESH DROP ONLY - Real & Legitimate</p>
+<p class="small">© FRESH DROP ONLY - Official Community</p>
 
 <script>
-function tab(id,el){['members','group','chat'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('active'));el.classList.add('active')}
-function joinGroup(){
-let n=document.getElementById('myname').value.trim();
-if(!n){alert('Put your name first to join');return}
-document.getElementById('memberlist').innerHTML+='<div class="member"><div class="avatar">'+n.charAt(0).toUpperCase()+'</div><div class="info"><b>'+n+'</b><p>Online now - Real Member</p></div><span class="online">● Online</span></div>';
-document.getElementById('jointext').innerHTML='Welcome '+n+'! You don join. Go CHAT tab, you go see everybody.';
+function tab(id,el){['members','group','chat'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('active'));el.classList.add('active');window.scrollTo(0,220)}
+function quickJoin(){
+let n=document.getElementById('bannerName').value.trim() || document.getElementById('myname').value.trim();
+if(!n){alert('Please enter your name first');document.getElementById('bannerName').focus();return}
+document.getElementById('myname').value=n;
+document.getElementById('memberlist').innerHTML+='<div class="member"><div class="avatar">'+n.charAt(0).toUpperCase()+'</div><div class="info"><b>'+n+'</b><p>Online now - Member</p></div><span class="online">● Online</span></div>';
+document.getElementById('jointext').innerHTML='Welcome '+n+'! You have joined Fresh Drop Only.';
 document.getElementById('count').innerHTML='You + Others Online';
 localStorage.setItem('myname',n);
 tab('chat',document.querySelectorAll('.tabs div')[2]);
+}
+function joinGroup(){
+let n=document.getElementById('myname').value.trim();
+if(!n){alert('Please enter your name to join');return}
+document.getElementById('bannerName').value=n;
+quickJoin();
 }
 </script>
 </body>
