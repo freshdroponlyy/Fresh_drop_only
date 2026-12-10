@@ -1,12 +1,106 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRESH DROPS CHAT</title>
-<style>body{margin:0;font-family:sans-serif}h1{background:#075e54;color:#fff;text-align:center;padding:15px;margin:0;font-size:22px}iframe{width:100%;height:85vh;border:0}</style>
+<title>FRESH DROP ONLY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#fff;color:#000}
+.header{background:#075e54;color:#fff;padding:18px 15px 0}
+.header h1{font-size:24px;letter-spacing:1px}
+.header p{font-size:13px;opacity:.85;margin-top:3px}
+.tabs{display:flex;background:#075e54}
+.tabs div{flex:1;text-align:center;color:#fff;padding:14px 5px;font-weight:bold;font-size:14px;opacity:.7;cursor:pointer}
+.tabs .active{opacity:1;border-bottom:3px solid #25d366}
+.topwhite{background:#fff;padding:15px;text-align:center}
+.topwhite h2{color:#075e54;font-size:20px}
+.joinbtn{background:#25d366;color:#fff;border:0;padding:15px 30px;font-size:18px;font-weight:bold;border-radius:30px;margin-top:12px;cursor:pointer}
+.member{display:flex;align-items:center;background:#fff;padding:12px;border-bottom:1px solid #eee}
+.avatar{width:50px;height:50px;border-radius:50%;background:#075e54;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold}
+.info{flex:1;margin-left:12px}
+.info b{font-size:16px}
+.info p{color:#666;font-size:13px}
+.online{color:#25d366;font-size:12px;font-weight:bold}
+.groupcard{background:#f0f2f5;border-radius:15px;padding:15px;margin:12px}
+.groupcard h3{color:#075e54}
+.groupcard p{margin:8px 0;color:#333}
+.chatbox{background:#efeae2;padding:12px;min-height:300px}
+.msg{background:#fff;padding:10px;border-radius:10px;margin:8px 40px 8px 0}
+.mine{background:#dcf8c6;padding:10px;border-radius:10px;margin:8px 0 8px 40px;text-align:right}
+.inputbar{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;bottom:0}
+.inputbar input{flex:1;padding:13px;border-radius:25px;border:1px solid #ddd;font-size:16px;outline:none}
+.inputbar button{background:#25d366;color:#fff;border:0;width:50px;height:50px;border-radius:50%;font-size:22px}
+.small{font-size:12px;color:#888;text-align:center;padding:10px}
+iframe{width:100%;height:420px;border:0;background:#fff}
+</style>
 </head>
 <body>
-<h1>FRESH DROPS - CHAT ONLY</h1>
-<iframe src="https://tlk.io/freshdropsonly"></iframe>
+
+<div class="header">
+<h1>FRESH DROP ONLY</h1>
+<p>Real Group • Real Members • Legit</p>
+<div class="tabs">
+<div class="active" onclick="tab('members',this)">MEMBERS</div>
+<div onclick="tab('group',this)">GROUP</div>
+<div onclick="tab('chat',this)">CHAT</div>
+</div>
+</div>
+
+<!-- MEMBERS -->
+<div id="members">
+<div class="topwhite">
+<h2>Members - <span id="count">3 Members</span></h2>
+<p id="jointext">You never join yet. Join only if you want.</p>
+<input id="myname" placeholder="Your name" style="padding:13px;width:90%;border-radius:20px;border:1px solid #ddd;font-size:16px;text-align:center;margin-top:10px">
+<br><button class="joinbtn" onclick="joinGroup()">JOIN GROUP</button>
+<p class="small">You fit join only when you want. No force.</p>
+</div>
+<div id="memberlist">
+<div class="member"><div class="avatar">S</div><div class="info"><b>Sundizzy</b><p>Admin - Founder</p></div><span class="online">● Online</span></div>
+<div class="member"><div class="avatar">F</div><div class="info"><b>Fresh Star</b><p>Upcoming Artist</p></div><span class="online">● Online</span></div>
+<div class="member"><div class="avatar">N</div><div class="info"><b>New Face</b><p>Upcoming Actor</p></div><span class="online">● Online</span></div>
+</div>
+</div>
+
+<!-- GROUP -->
+<div id="group" style="display:none">
+<div class="groupcard"><h3>FRESH DROP ONLY Group</h3><p><b>About:</b> Group to support upcoming artists. Music, Movie, Shirt Drop.</p><p><b>Rules:</b> 1. No scam. 2. No fake. 3. Respect all members. 4. Real support only.</p><p><b>Created by:</b> Sundizzy</p><button class="joinbtn" onclick="joinGroup()">JOIN THIS GROUP</button></div>
+<div class="groupcard"><h3>👕 Shirt Drop</h3><p>Artist shirts go drop here. Buy to support artist.</p></div>
+</div>
+
+<!-- CHAT -->
+<div id="chat" style="display:none">
+<div class="topwhite"><h2>Group Chat</h2><p>Anyone can message here</p></div>
+<iframe src="https://tlk.io/freshdroponly"></iframe>
+<p class="small">Real chat. Anyone with link can join and message. No fake messages.</p>
+<div class="chatbox" id="localchat"><div class="msg"><b>Fresh Star:</b> Welcome to FRESH DROP ONLY 🙏 Support upcoming artists</div></div>
+<div class="inputbar"><input id="msginput" placeholder="Message..."><button onclick="sendMsg()">➤</button></div>
+</div>
+
+<p class="small">© FRESH DROP ONLY - Real & Legitimate Community</p>
+
+<script>
+let joined = false;
+function tab(id,el){['members','group','chat'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none');document.querySelectorAll('.tabs div').forEach(d=>d.classList.remove('active'));el.classList.add('active')}
+function joinGroup(){
+let n=document.getElementById('myname').value.trim();
+if(!n){alert('Put your name first to join');return}
+if(joined){alert('You don already join');return}
+joined=true;
+document.getElementById('memberlist').innerHTML+='<div class="member"><div class="avatar">'+n.charAt(0).toUpperCase()+'</div><div class="info"><b>'+n+'</b><p>New Member</p></div><span class="online">● Online</span></div>';
+document.getElementById('jointext').innerHTML='Welcome '+n+'! You don join FRESH DROP ONLY.';
+document.getElementById('count').innerHTML='4 Members';
+localStorage.setItem('myname',n);
+alert('Welcome '+n+'! You don join group.');
+}
+function sendMsg(){
+let m=document.getElementById('msginput').value.trim();
+let n=localStorage.getItem('myname')||'Member';
+if(!m)return;
+document.getElementById('localchat').innerHTML+='<div class="mine"><b>You:</b> '+m+'</div>';
+document.getElementById('msginput').value='';
+}
+</script>
 </body>
 </html>
