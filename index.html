@@ -1,79 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRESH DROPS - Support Upcoming Artists</title>
-<style>
-body{background:#000;color:#fff;font-family:sans-serif;text-align:center;margin:0;padding:15px}
-h1{color:#00ff88;font-size:40px;margin:10px 0}
-.top{background:#111;border-radius:20px;padding:20px;margin:10px 0}
-button{background:#00ff88;color:#000;border:0;padding:15px;font-size:19px;font-weight:bold;border-radius:30px;width:100%;margin:10px 0}
-.white{background:#fff;color:#000}
-input{padding:14px;width:92%;border-radius:20px;border:0;font-size:18px;text-align:center;margin:8px 0}
-.card{background:#111;border-radius:20px;padding:16px;margin:18px 0;text-align:left}
-img{width:100%;border-radius:15px}
-.tag{background:#00ff88;color:#000;padding:5px 12px;border-radius:20px;font-size:14px;font-weight:bold}
-#chat{background:#0a0a0a;border-radius:15px;padding:10px;text-align:left;min-height:80px}
-.msg{background:#222;padding:10px;border-radius:12px;margin:8px 0}
-.small{color:#aaa;font-size:13px}
-</style>
+<title>FRESH DROPS CHAT</title>
+<style>body{margin:0;font-family:sans-serif}h1{background:#075e54;color:#fff;text-align:center;padding:15px;margin:0;font-size:22px}iframe{width:100%;height:85vh;border:0}</style>
 </head>
 <body>
-
-<h1>FRESH DROPS</h1>
-<div class="top">
-<h2>Support Upcoming Artists</h2>
-<p>Music • Movie • Real People • Lagos</p>
-<p class="small">No fake. Real support for real artists.</p>
-</div>
-
-<input id="name" placeholder="Your name">
-<button onclick="join()">JOIN FRESH DROPS</button>
-<p id="welcome"></p>
-
-<div class="card">
-<span class="tag">MUSIC ARTIST</span>
-<img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=700">
-<h2>Fresh Star - Upcoming Singer</h2>
-<p>New Song: Lagos Night</p>
-<button onclick="alert('You supported Fresh Star!')">❤️ SUPPORT ARTIST</button>
-<button class="white" onclick="window.open('https://meet.jit.si/freshdropsonly','_blank')">▶ PLAY / LISTEN</button>
-</div>
-
-<div class="card">
-<span class="tag">MOVIE ARTIST</span>
-<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=700">
-<h2>New Face - Upcoming Actor</h2>
-<p>New Movie: Street Story</p>
-<button onclick="alert('You supported New Face!')">❤️ SUPPORT ARTIST</button>
-<button class="white" onclick="window.open('https://meet.jit.si/freshdropsonly','_blank')">▶ WATCH TRAILER</button>
-</div>
-
-<div class="card">
-<h2>👕 ARTIST SHIRT DROP</h2>
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700">
-<p>Buy artist shirt to support them. Real shirt.</p>
-<button onclick="alert('You want this shirt. We go contact you.')">ORDER SHIRT</button>
-</div>
-
-<div class="card">
-<h2>🎙️ VOICE CHAT WITH ARTISTS</h2>
-<button onclick="window.open('https://meet.jit.si/freshdropsonly','_blank')">TAP TO TALK</button>
-</div>
-
-<div class="card">
-<h2>💬 COMMUNITY CHAT</h2>
-<div id="chat"></div>
-<input id="msg" placeholder="Support an artist...">
-<button onclick="send()">Send</button>
-</div>
-
-<p class="small">FRESH DROPS ONLY - Support Upcoming Artists. Clean community.</p>
-
-<script>
-function join(){let n=document.getElementById('name').value.trim();if(!n){alert('Put your name first');return}document.getElementById('welcome').innerHTML='Welcome '+n+'! You don join';localStorage.setItem('myname',n)}
-function send(){let m=document.getElementById('msg').value.trim();let n=localStorage.getItem('myname')||'Member';if(!m)return;document.getElementById('chat').innerHTML+='<div class="msg"><b>'+n+':</b> '+m+'</div>';document.getElementById('msg').value=''}
-</script>
+<h1>FRESH DROPS - CHAT ONLY</h1>
+<iframe src="https://tlk.io/freshdropsonly"></iframe>
 </body>
 </html>
